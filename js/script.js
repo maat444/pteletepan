@@ -672,7 +672,7 @@ if (document.readyState === 'loading') {
 const tickerPhrases = [
     { text: "Bienvenido al proyecto de articulación regional PTTP", icon: "fa-circle-info" },
     { text: "Anapoima, Apulo, Tocaima, Agua de Dios. 32 Km", icon: "fa-hand-pointer" },
-    { text: "Que eleva el espíritu y la cultura del territorio", icon: "fa-hand-pointer" },
+    { text: "Eleva el espíritu y la cultura del territorio", icon: "fa-hand-pointer" },
     { text: "Convergencia del potencial productivo y el comercio turístico", icon: "fa-diagram-project" },
     { text: "Transformación e integración socioeconómica y laboral", icon: "fa-handshake" },
     { text: "Escribe tu sugerencia al correo: <a class=\"ticker-link\" href=\"https://maat444.github.io/compendiocircular8/\" target=\"_blank\" rel=\"noopener noreferrer\">compendiocircular8@gmail.com</a>", icon: "fa-envelope" },
