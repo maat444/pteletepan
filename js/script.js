@@ -323,10 +323,16 @@ const financialData = {
 // Array de documentos de la sección de descargas
 const documentosProyecto = [
     {
-        title: "Costos Teleférico Doppelmayr Cundinamarca",
+        title: "5.A Costos Teleférico Doppelmayr Cundinamarca",
         file: "docs/Costos Teleférico Doppelmayr Cundinamarca.pdf",
         size: "357 KB",
         description: "Estudio de factibilidad económica, desglose de presupuestos CapEx y OpEx de los escenarios A y B."
+    },
+    {
+        title: "1.A Informe Teleférico Territorio Panche II",
+        file: "docs/Informe Teleférico Territorio Panche II.pdf",
+        size: "225 KB",
+        description: "Diagnóstico técnico del trazado, geotecnia, capacidad de transporte y especificaciones de cabinas."
     },
     {
         title: "Imágenes El Corazon del Proyecto",
@@ -335,7 +341,7 @@ const documentosProyecto = [
         description: "Galería visual del corazón del proyecto Plan Teleférico Territorio Panche."
     },
     {
-        title: "Costos Promedio en Estudio Previo",
+        title: "6.A Costos Promedio en Estudio Previo",
         file: "docs/Costos promedio en estudio previo.pdf",
         size: "79 KB",
         description: "Estudio preliminar sobre costos de montaje."
@@ -371,25 +377,19 @@ const documentosProyecto = [
         description: "Visión visual de la conectividad y desarrollo que aportará el teleférico."
     },
     {
-        title: "Informe Teleférico Territorio Panche II",
-        file: "docs/Informe Teleférico Territorio Panche II.pdf",
-        size: "225 KB",
-        description: "Diagnóstico técnico del trazado, geotecnia, capacidad de transporte y especificaciones de cabinas."
-    },
-    {
-        title: "La importancia de presentar por delante los componentes de integración sistémica",
+        title: "2.A La importancia de presentar por delante los componentes de integración sistémica",
         file: "docs/La importancia de presentar por delante los componentes de integración sistémica.pdf",
         size: "43 KB",
         description: "Explicación del marco teórico de los componentes de integración sistémica y su relevancia en el proyecto."
     },
     {
-        title: "Primeros dos pasos iniciales de la ruta de presentación pdf",
+        title: "4.A Primeros dos pasos iniciales de la ruta de presentación pdf",
         file: "docs/Primeros dos pasos iniciales de la ruta de presentación pdf.pdf",
         size: "119 KB",
         description: "Guía para los primeros pasos de la ruta de presentación del proyecto Plan Teleférico Territorio Panche."
     },
     {
-        title: "Ruta del catalizador del proyecto",
+        title: "3.A Ruta del catalizador del proyecto",
         file: "docs/Ruta del catalizador del proyecto.pdf",
         size: "85 KB",
         description: "Documento que detalla la ruta del catalizador para la implementación del proyecto teleférico."
@@ -407,7 +407,7 @@ let timelineChart = null;
 function renderCharts(activeData) {
     const ctxCosts = document.getElementById('chart-costs-distribution');
     const ctxTimeline = document.getElementById('chart-timeline');
-    
+
     if (!ctxCosts || !ctxTimeline) return;
 
     // Destruir gráficos anteriores si existen
@@ -419,9 +419,9 @@ function renderCharts(activeData) {
         type: 'doughnut',
         data: {
             labels: [
-                'Suministro Electromecánico', 
-                'Obra Civil e Infraestructura', 
-                'Adquisición de Predios', 
+                'Suministro Electromecánico',
+                'Obra Civil e Infraestructura',
+                'Adquisición de Predios',
                 'Gerencia e Interventoría'
             ],
             datasets: [{
@@ -456,7 +456,7 @@ function renderCharts(activeData) {
                     borderColor: 'rgba(0, 212, 170, 0.3)',
                     borderWidth: 1,
                     callbacks: {
-                        label: function(context) {
+                        label: function (context) {
                             const val = context.raw;
                             return ` USD $${val.toLocaleString()}`;
                         }
@@ -505,7 +505,7 @@ function renderCharts(activeData) {
                     borderColor: 'rgba(0, 212, 170, 0.3)',
                     borderWidth: 1,
                     callbacks: {
-                        label: function(context) {
+                        label: function (context) {
                             return ` ${context.raw} meses`;
                         }
                     }
@@ -564,7 +564,7 @@ function renderDocuments() {
     if (!listContainer) return;
 
     // Ordenar alfabéticamente por título de forma insensible a mayúsculas
-    const sortedDocs = [...documentosProyecto].sort((a, b) => 
+    const sortedDocs = [...documentosProyecto].sort((a, b) =>
         a.title.localeCompare(b.title, 'es', { sensitivity: 'base' })
     );
 
@@ -664,4 +664,50 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
 } else {
     init();
+}
+
+// ================================================================
+//  LÓGICA DEL INFOTICKER ROTATIVO SUPERIOR
+// ================================================================
+const tickerPhrases = [
+    { text: "Bienvenido al proyecto de articulación regional PTTP", icon: "fa-circle-info" },
+    { text: "Anapoima, Apulo, Tocaima, Agua de Dios. 32 Km", icon: "fa-hand-pointer" },
+    { text: "Que eleva el espíritu y la cultura del territorio", icon: "fa-hand-pointer" },
+    { text: "Convergencia del potencial productivo y el comercio turístico", icon: "fa-diagram-project" },
+    { text: "Transformación e integración socioeconómica y laboral", icon: "fa-handshake" },
+    { text: "Escribe tu sugerencia al correo: <a class=\"ticker-link\" href=\"https://maat444.github.io/compendiocircular8/\" target=\"_blank\" rel=\"noopener noreferrer\">compendiocircular8@gmail.com</a>", icon: "fa-envelope" },
+    { text: "Sostenibilidad Ambiental y desarrollo tecnológico", icon: "fa-rocket" },
+    { text: "Inspira a las nuevas generaciones manteniendo el respeto ancestral", icon: "fa-lightbulb" }
+];
+
+let currentTickerIndex = 1;
+const infoTickerContent = document.getElementById('infoTickerContent');
+
+function rotateTicker() {
+    if (!infoTickerContent) return;
+
+    // 1. Agregar clase de salida hacia arriba
+    infoTickerContent.classList.remove('slide-in-bottom');
+    infoTickerContent.classList.add('slide-out-up');
+
+    // 2. Esperar a que la animación termine, cambiar contenido y deslizar desde abajo
+    setTimeout(() => {
+        currentTickerIndex = (currentTickerIndex + 1) % tickerPhrases.length;
+        const currentData = tickerPhrases[currentTickerIndex];
+
+        // Actualizar el icono y el texto
+        infoTickerContent.innerHTML = `
+            <i class="fas ${currentData.icon} ticker-icon"></i>
+            <span class="ticker-text">${currentData.text}</span>
+        `;
+
+        // Quitar salida y poner entrada desde abajo
+        infoTickerContent.classList.remove('slide-out-up');
+        infoTickerContent.classList.add('slide-in-bottom');
+    }, 500); // 500ms coincide con la duración de slide-out-up
+}
+
+// Iniciar ciclo de rotación cada 4.5 segundos
+if (infoTickerContent) {
+    setInterval(rotateTicker, 4500);
 }

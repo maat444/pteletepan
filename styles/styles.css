@@ -53,11 +53,27 @@ body {
     box-shadow: 0 25px 50px -12px rgba(0, 212, 170, 0.25);
 }
 
+/* Tu clase base modificada con el pseudoelemento del destello */
 .btn-primary {
     background: linear-gradient(135deg, #00d4aa 0%, #00a88a 100%);
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+}
+
+/* El destello estético (Capa de luz animada similar a .btn-shiny) */
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.6),
+            transparent);
+    animation: shine 2s infinite;
 }
 
 .btn-primary::before {
@@ -67,7 +83,7 @@ body {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
     transition: left 0.1s ease;
 }
 
@@ -94,12 +110,10 @@ body {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.6),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.6),
+            transparent);
     animation: shine 2s infinite;
 }
 
@@ -112,9 +126,11 @@ body {
     0% {
         left: -100%;
     }
+
     50% {
         left: 100%;
     }
+
     100% {
         left: 100%;
     }
@@ -134,6 +150,7 @@ body {
         opacity: 0;
         transform: translateY(30px) scale(0.95);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -171,7 +188,7 @@ body {
 }
 
 .hero-bg {
-    background: 
+    background:
         radial-gradient(ellipse at 30% 20%, rgba(0, 212, 170, 0.15) 0%, transparent 50%),
         radial-gradient(ellipse at 70% 80%, rgba(245, 166, 35, 0.1) 0%, transparent 50%),
         linear-gradient(180deg, rgba(10, 37, 64, 0.9) 0%, rgba(5, 13, 24, 0.95) 100%);
@@ -187,8 +204,15 @@ body {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 .pulse-ring {
@@ -196,8 +220,15 @@ body {
 }
 
 @keyframes pulse-ring {
-    0% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(1.5); opacity: 0; }
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -206,7 +237,9 @@ body {
         transform: none;
         transition: none;
     }
-    .floating-badge, .pulse-ring {
+
+    .floating-badge,
+    .pulse-ring {
         animation: none;
     }
 }
@@ -226,54 +259,54 @@ body {
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
     }
-    
+
     /* Ensure proper containment */
     .content-wrapper {
         width: 100%;
         overflow-x: hidden;
     }
-    
+
     /* Responsive modal padding */
     .modal-content {
         margin: 0;
         border-radius: 1rem;
     }
-    
+
     /* Ensure text doesn't overflow */
-    .modal-content > div {
+    .modal-content>div {
         word-wrap: break-word;
         overflow-wrap: break-word;
     }
-    
+
     /* Responsive heading sizes */
     .font-display.text-3xl,
     .font-display.text-4xl {
         font-size: 1.5rem;
     }
-    
+
     .font-display.text-5xl,
     .font-display.text-6xl {
         font-size: 1.875rem;
     }
-    
+
     /* Prevent horizontal scroll on grids */
     .grid {
         overflow: hidden;
         width: 100%;
     }
-    
+
     /* SVG sizing for mobile */
     svg {
         max-width: 100%;
         height: auto;
     }
-    
+
     /* Ensure cards don't overflow */
     .card-hover {
         word-break: break-word;
         width: 100%;
     }
-    
+
     /* Hero section adjustments */
     .min-h-screen {
         min-height: auto;
@@ -295,13 +328,13 @@ body {
     }
 
     /* Fix document cards on mobile */
-    #document-list > div {
+    #document-list>div {
         flex-direction: column;
         align-items: flex-start;
         gap: 3;
     }
 
-    #document-list > div > div:last-child {
+    #document-list>div>div:last-child {
         width: 100%;
         justify-content: flex-start;
     }
@@ -313,4 +346,139 @@ body {
         width: 100%;
         max-width: 24rem;
     }
+}
+
+/* ═══════════════════════════════════════════
+   INFOTICKER SUPERIOR
+   ══════════════════════════════════════════════ */
+.info-ticker-container {
+    position: fixed;
+    top: 80px;
+    /* Altura del header (h-20 = 80px) */
+    left: 0;
+    width: 100vw;
+    height: 48px;
+    background: rgba(24, 85, 50, 0.438);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(127, 252, 179, 0.229);
+    box-shadow: 0 4px 30px rgba(73, 94, 86, 0.4),
+        inset 0 -1px 10px rgba(77, 208, 225, 0.05);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 0 16px;
+    transition: border-color 0.3s ease;
+}
+
+.info-ticker-wrapper {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.info-ticker-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    font-size: clamp(0.85rem, 2.2vmin, 0.95rem);
+    color: #e2e8f0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba(77, 208, 225, 0.15);
+    will-change: transform, opacity;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ticker-text {
+    text-align: center;
+    line-height: 1.25;
+}
+
+
+.info-ticker-content .ticker-icon {
+    color: #64f0aa;
+    /* Cyan brillante */
+    font-size: 1.1em;
+    animation: iconPulse 2s infinite ease-in-out;
+}
+
+/* Enlace dentro del infoticker */
+.ticker-link {
+    color: #fbbf24;
+    /* Ámbar/dorado — claramente un enlace */
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(251, 191, 36, 0.45);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease,
+        text-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.ticker-link:hover,
+.ticker-link:focus {
+    color: #fde68a;
+    /* Ámbar más claro al pasar el cursor */
+    text-decoration-color: rgba(253, 230, 138, 0.8);
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+    outline: none;
+}
+
+/* Animaciones del Ticker */
+@keyframes slideOutUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInBottom {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 2px rgba(109, 241, 191, 0.568));
+    }
+
+    50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 8px rgba(132, 248, 210, 0.904));
+    }
+}
+
+.slide-out-up {
+    animation-name: slideOutUp;
+}
+
+.slide-in-bottom {
+    animation-name: slideInBottom;
 }
