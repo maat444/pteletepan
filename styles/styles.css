@@ -231,6 +231,42 @@ body {
     }
 }
 
+/* Animación aplicada directamente al enlace contenedor */
+.footer-brand-link { 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 200ms ease;
+  /* Se llama a la animación unificada */
+  animation: footer-float-glow 3s ease-in-out infinite; 
+} 
+
+/* Asegura que al pasar el mouse el fondo cambie sutilmente pero respete la animación */
+.footer-brand-link:hover {
+  background-color: rgba(245, 166, 35, 0.15); /* Tono ámbar sutil para hacer juego */
+}
+
+/* El logo interno hereda el filtro de brillo y se mantiene intacto en color */
+.footer-brand-link img {
+  display: block;
+  filter: none; /* Asegura su color original */
+}
+
+/* ANIMACIÓN UNIFICADA: Flotado suave + Brillo desde la silueta del logo */
+@keyframes footer-float-glow { 
+  0%, 100% { 
+    transform: translateY(0); 
+    /* Brillo inicial de contorno usando el color ámbar/dorado de tu marca */
+    filter: drop-shadow(0 0 2px rgba(245, 166, 35, 0.25));
+  } 
+  50% { 
+    transform: translateY(-6px); /* Altura de flotado */
+    /* El brillo se expande en el punto más alto */
+    filter: drop-shadow(0 0 8px rgba(245, 166, 35, 0.55));
+  } 
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     .reveal {
         opacity: 1;
